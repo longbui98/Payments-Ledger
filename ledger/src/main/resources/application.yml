@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: payment-ledgers
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/payment_ledgers?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC}
+    username: ${SPRING_DATASOURCE_USERNAME:admin}
+    password: ${SPRING_DATASOURCE_PASSWORD:mypassword}
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+      show-sql: true
+      properties:
+        hibernate:
+          format_sql: true
+      hikari:
+        pool-name: AtkHikariPool
+        maximum-pool-size: 10
+        minimum-idle: 5
+        idle-timeout: 30000
+        max-lifetime: 1800000
+        connection-timeout: 10000
+        leak-detection-threshold: 2000
+        validation-timeout: 5000
+
+redis:
+  cluster-enabled: false
+  addresses: [ "${REDIS_HOST:localhost}" ]
+  ping-connection-interval: 10000
+  read-mode: master
+
+logging:
+  level:
+    root: INFO
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, prometheus
+  endpoint:
+    prometheus:
+      enabled: true
+
+server:
+  port: ${SPRING_PORT:8099}
